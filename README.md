@@ -1,8 +1,8 @@
 
-Illustrator-Scripts
-======================
+# Illustrator Scripts
+
 JavaScript scripts for Adobe Illustrator CS/CC.  
-test environment: Adobe Illustrator CS6 and CC (Windows x64).
+Test environment: see respective script header.
 
 Inspired by [Hiroyuki Sato](https://github.com/shspage/illustrator-scripts).
 
@@ -19,12 +19,13 @@ A good place to start Illustrator scripting [is here](https://github.com/rjduran
 Right clicking on the script name (link) and using "Save as" will download a source code of the webpage, not a script file.
 
 After download put the script(s) in the designated place.
-E.g. `C:\Program Files\Adobe\Adobe Illustrator CS6 (64 Bit)\Presets\en_EN\Scripts`
+E.g. on Windows `C:\Program Files\Adobe\Adobe Illustrator CS6 (64 Bit)\Presets\en_EN\Scripts`  
+or on Mac `/Applications/Adobe Illustrator xxxx/Presets.localized/de_DE/Skripten/`
 
 ---
 
-### [ObjectArea.jsx](ObjectArea.jsx)
-This script gives you the area size of the selected paths in cm², mm² or inch².
+### [ObjectArea.jsx](scripts/ObjectArea.jsx)
+This script gives you the area size of the selected paths in cm², mm² or square inch.
 
 **Usage:**
 
@@ -35,6 +36,21 @@ This script gives you the area size of the selected paths in cm², mm² or inch�
 - Fails on compound paths.
 - May fail on difficult paths.
 - Returns `NaN` on non-paths like text.
+
+
+### [CropMarks.jsx](scripts/CropMarks.jsx)
+Draws crop and/or registration marks around the selected objects. Adapted from the InDesign sample script of the same name.
+
+**Usage:**
+
+1. Select one or more objects and run the script.
+2. Set length, offset, radii and stroke weight. Any unit works (e.g. `3 mm`); plain numbers are points.
+3. Choose whether to mark each object or the whole selection.
+
+**Notice:**
+- Marks are drawn in the Registration colour on a layer called "Crop Marks", grouped per object.
+- Offsets may be negative (e.g. `-3 mm`) to pull the marks over the object's edge.
+- For clipping groups, the clipping path is used as the bounds.
 
 ---
 
